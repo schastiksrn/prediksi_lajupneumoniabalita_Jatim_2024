@@ -46,7 +46,6 @@ Hasil akhir: model **logOLS-7** mencapai $R^2$ LOOCV **0,592** dengan RMSE 11,27
 | Path | Isi |
 |---|---|
 | `PIPELINE_DATLING.ipynb` | Satu-satunya entrypoint: ekstraksi, integrasi, EDA, pemodelan, uji asumsi |
-| `LAPORAN_PROGRESS_HASIL.docx` | Laporan progres: hasil pelaksanaan, kendala, rencana tahapan lanjutan |
 | `data/mentah/` | Berkas sumber apa adanya dari BPS dan Dinas Kesehatan (PDF, XLSX, CSV) |
 | `data/processed/` | Dataset per sumber dan `dataset_final_2024.csv` |
 | `data/reference/` | `dim_kabupaten_jatim.csv`, tabel dimensi 38 wilayah dengan kunci `kode_bps` |
@@ -151,24 +150,22 @@ Pipeline ini membaca berkas lokal dan tidak memanggil API, sehingga tidak memerl
 | `output/figures/eda_korelasi.png` | Matriks korelasi Spearman |
 | `output/figures/dekomposisi_r2.png` | Dekomposisi 2 x 2 penyebab $R^2$ rendah |
 | `output/figures/uji_qq_sisaan.png` | QQ plot sisaan model final |
+| `output/figures/diagram_alir.png` | Diagram alir penelitian 12 tahap |
+| `output/figures/flowchart_pipeline.png` | Flowchart pipeline dengan keputusan dan loop LOOCV |
 
 ## Catatan dan Keterbatasan
 
 - **n kecil.** Dengan 38 observasi, satu wilayah berdaya pengaruh tinggi dapat menggeser hasil. Tanpa Kota Surabaya, $R^2$ LOOCV turun ke 0,357. Uji permutasi memberi p = 0,022, jadi sinyalnya nyata tetapi tidak kokoh.
 - **Respons bukan insidensi.** `rate_pneu` mengukur penemuan kasus, sehingga variabel kapasitas layanan sah masuk model, tetapi koefisiennya tidak boleh ditafsirkan sebagai efek kausal terhadap kejadian penyakit.
 - **Tiga wilayah berpengaruh.** Kota Blitar, Kota Probolinggo, dan Kabupaten Madiun melewati ambang jarak Cook $4/n = 0{,}105$. Setelah ketiganya dibuang, $R^2$ in-sample justru naik dari 0,684 ke 0,717, tanda model tidak bergantung pada ketiganya.
-- **Laporan belum final.** `LAPORAN_PROGRESS_HASIL.docx` adalah laporan progres, bukan laporan akhir; rencana lanjutan ada di Bagian E dokumen tersebut.
 
 ## Sumber Data
 
-- Badan Pusat Statistik Provinsi Jawa Timur. *Jawa Timur dalam Angka 2025*. Surabaya: BPS, 2025.
-- Dinas Kesehatan Provinsi Jawa Timur. *Profil Kesehatan Jawa Timur 2024*. Surabaya: Dinkes Jatim, 2025.
-- Satu Data Jawa Timur. *Indeks Kualitas Udara Tahun 2024*. 2025.
+- Badan Pusat Statistik Provinsi Jawa Timur. *Provinsi Jawa Timur Dalam Angka 2025*. Surabaya: BPS Provinsi Jawa Timur, 2025.
+- Dinas Kesehatan Provinsi Jawa Timur. *Profil Kesehatan Provinsi Jawa Timur Tahun 2024*. Surabaya: Dinas Kesehatan Provinsi Jawa Timur, 2025.
+- Pemerintah Provinsi Jawa Timur. *Open Data Provinsi Jawa Timur*. Diakses 6 Desember 2026, dari https://opendata.jatimprov.go.id/
 
 ## Referensi Metode
 
-- James, G., Witten, D., Hastie, T., & Tibshirani, R. (2021). *An Introduction to Statistical Learning* (2nd ed.). Springer.
-- Ramsey, J. B. (1969). Tests for Specification Errors in Classical Linear Least-Squares Regression Analysis. *Journal of the Royal Statistical Society: Series B*, 31(2), 350-371.
-- Shapiro, S. S., & Wilk, M. B. (1965). An Analysis of Variance Test for Normality. *Biometrika*, 52(3/4), 591-611.
-- Breusch, T. S., & Pagan, A. R. (1979). A Simple Test for Heteroscedasticity and Random Coefficient Variation. *Econometrica*, 47(5), 1287-1294.
-- Cook, R. D. (1977). Detection of Influential Observation in Linear Regression. *Technometrics*, 19(1), 15-18.
+- James, G., Witten, D., Hastie, T., & Tibshirani, R. (2023). *An Introduction to Statistical Learning with Applications in Python*. Springer. https://doi.org/10.1007/978-3-031-38747-0
+- Geroldinger, A., Lusa, L., Nold, M., & Heinze, G. (2023). Leave-one-out cross-validation, penalization, and differential bias of some prediction model performance measures: a simulation study. *Diagnostic and Prognostic Research*, 7(1), Article 9. https://doi.org/10.1186/s41512-023-00146-0
